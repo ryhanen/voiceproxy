@@ -1,0 +1,43 @@
+{
+  "version": 1,
+
+  "_comment_target": "URL of your TTS service endpoint",
+  "target_url": "https://your-tts-service.example.com/api/webhook/YOUR_TOKEN",
+  "target_method": "POST",
+  "target_headers": {},
+
+  "_comment_language": "Default language code sent to TTS (per-message override via payload.language or ?language= query param)",
+  "default_language": "en-US",
+
+  "_comment_source": "Source identifier sent to TTS in 'default' and 'mapped' modes",
+  "default_source": "PAI",
+
+  "_comment_mode": "Translation mode: 'default' (message+language+source), 'mapped' (custom field mappings), 'passthrough' (forward as-is)",
+  "mode": "passthrough",
+
+  "_comment_field_mappings": "Only used when mode='mapped'. Maps PAI payload fields to target fields.",
+  "field_mappings": [
+    {
+      "_comment": "Map PAI 'message' field to target 'text' field",
+      "from": "message",
+      "to": "text",
+      "transform": "passthrough"
+    },
+    {
+      "_comment": "Set a static value",
+      "from": "",
+      "to": "source",
+      "transform": "static:PAI"
+    },
+    {
+      "_comment": "Use a template with field substitution",
+      "from": "",
+      "to": "description",
+      "transform": "template:{title} - {message}"
+    }
+  ],
+
+  "timeout_ms": 10000,
+  "local_logging": true,
+  "port": 8888
+}

@@ -1,0 +1,13 @@
+# Active config (contains webhook URLs/secrets)
+proxy-config.json
+
+# Runtime
+.proxy.pid
+logs/
+
+# Dependencies
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
